@@ -3,7 +3,7 @@ schema_version: 1
 context:
   component_name: gui
   repo_name: ${{ "gz-" + component_name }}
-  version: 9.0.1
+  version: 9.1.0
   major_version: "9"
   name: ${{ repo_name + major_version }}
   component_version: ${{ component_name + major_version }}
@@ -15,12 +15,10 @@ recipe:
 
 source:
   - url: https://github.com/gazebosim/${{ repo_name }}/archive/${{ repo_name }}${{ major_version }}_${{ version }}.tar.gz
-    sha256: 5ed385dba7f7258b7032f188601dea80fa5bc74de460d7a78122f3cf6e0339b1
-    patches:
-      - 677.patch
+    sha256: 1c0a7be85f3f30c8add59da4e99ca1115c778a941e847de1a2f71d35a145cf85
 
 build:
-  number: 8
+  number: 0
 
 outputs:
   - package:
@@ -47,7 +45,7 @@ outputs:
         - ${{ stdlib('c') }}
         - ninja
         - cmake
-        - pkg-config
+        - pkgconf
         - if: build_platform != target_platform
           then:
             - python ${{ python_min }}.*
